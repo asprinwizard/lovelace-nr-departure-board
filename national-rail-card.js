@@ -226,28 +226,27 @@ class NationalRailCard extends HTMLElement {
 
         my_rail_commute: (entity) => {
           const trains = entity.attributes.all_trains || [];
-
+        
           const toISO = (timeStr) => {
             if (!timeStr) return null;
-
+        
             // Handle "Delayed"
             if (!timeStr.includes(":")) {
               return timeStr;
             }
-
+        
             const [h, m] = timeStr.split(":").map(Number);
-
+        
             const d = new Date();
             d.setHours(h, m, 0, 0);
-
+        
             return d.toISOString();
           };
-
+        
           return trains.map(t => ({
             scheduled: toISO(t.scheduled_departure),
             estimated: toISO(t.expected_departure),
-            destination:
-              t.calling_points?.slice(-1)[0] || "",
+            destination: t.destination || "",
             operator: t.operator,
             callingPoints: t.calling_points || [],
             isCancelled: t.is_cancelled || false,
