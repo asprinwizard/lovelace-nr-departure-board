@@ -56,7 +56,8 @@ class NationalRailCard extends HTMLElement {
       const style = document.createElement("style");
       style.textContent = `
         .nr-card {
-          background: var(--ha-card-background, white);
+          background: var(--ha-card-background, var(--card-background-color, white));
+          color: var(--primary-text-color);
           border-radius: 12px;
           box-shadow: var(--ha-card-box-shadow,0 2px 4px rgba(0,0,0,0.1));
           padding: 0 16px;
@@ -77,7 +78,7 @@ class NationalRailCard extends HTMLElement {
 
         .train {
           padding: 10px 0;
-          border-bottom: 1px solid #ddd;
+          border-bottom: 1px solid var(--divider-color, #ddd);
         }
 
         .train:last-child {
@@ -151,7 +152,7 @@ class NationalRailCard extends HTMLElement {
 
         .operator {
           font-size: 0.8em;
-          color: #666;
+          color: var(--secondary-text-color, #666);
           text-align: center;
         }
 
@@ -161,7 +162,8 @@ class NationalRailCard extends HTMLElement {
 
         .calling-points {
           font-size: 0.7em;
-          color: #999;
+          color: var(--secondary-text-color, #999);
+          opacity: 0.8;
           text-align: center;
         }
 
@@ -175,7 +177,7 @@ class NationalRailCard extends HTMLElement {
         }
 
         .train.hidden-train.expanded {
-          border-bottom: 1px solid #ddd !important;
+          border-bottom: 1px solid var(--divider-color, #ddd) !important;
           padding: 10px 0 !important;
         }
 
